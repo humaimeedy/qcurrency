@@ -43,7 +43,7 @@ the contract rejects every alternative label.
 | `tests/` | Python protocol, API, privacy, routing, and tampering tests |
 | `configs/experiment.yaml` | Authoritative random seed, recipient counts, token sizes, thresholds, and repetitions |
 | `hardhat/` | Solidity contract, tests, gas benchmark, and API-to-contract run |
-| `besu/` | Reproducible four- and seven-validator Besu QBFT experiment |
+| `besu/` | Four- and seven-validator Besu QBFT evaluation and matched classical comparison |
 | `dashboard/` | Local two-stage Next.js interface connected to FastAPI and Hardhat |
 | `outputs/` | Saved calibration, processed results, metadata, and generated figures |
 | `EXPERIMENTS.md` | Experiment definitions and metric boundaries |
@@ -62,11 +62,13 @@ The prototype evaluates:
 - \(J=\{2,3,5,7\}\) across \(N=\{128,512,2048,8192\}\);
 - local verification latency, throughput, preparation time, and transcript size;
 - ordered label-to-address policy, replay protection, certificate timing,
-  revocation-safe claiming, single redemption, and reserve conservation; and
+  revocation-safe claiming, single redemption, and reserve conservation;
 - exact attack-specific finite-size calculation and a targeted adjacent-label
   Monte Carlo check;
 - local four- and seven-validator Besu QBFT latency, batched throughput, and
-  quorum-loss/recovery behavior; and
+  quorum-loss/recovery behavior;
+- matched recipient acceptance and settlement timing against an issuer-signed
+  classical reservation on four Besu validators; and
 - a limited shallow-circuit IBM Quantum spot-check.
 
 The implementation is a research prototype. Hardhat provides deterministic
@@ -148,9 +150,9 @@ successive token issuances draw from the same issuer balance, and
 `createPreparingToken` proceeds only when the available reserve covers the
 requested denomination.
 
-The evaluation-evidence section is loaded from the saved experiment artifacts
-reported in the accompanying paper. An interactive run demonstrates one
-additional execution and does not replace those stored aggregate results.
+The evidence section displays the saved results reported in the paper,
+including the matched Besu comparison. Interactive runs use Hardhat and leave
+these archived results unchanged.
 
 ## Validate the implementation
 
@@ -166,7 +168,7 @@ pnpm benchmark
 Set-Location ..
 ```
 
-The current suites contain 36 Python tests and 17 Solidity tests.
+The current suites contain 38 Python tests and 17 Solidity tests.
 
 ## Regenerate local experiments
 
@@ -220,6 +222,16 @@ identical signed transaction and records that action explicitly. Each
 submitting account uses a recorded ethers `NonceManager` policy for deterministic
 sequential submission. The runner writes manuscript-ready latency,
 throughput, and fault-tolerance summaries only after these checks pass.
+
+### Matched Q-Currency and classical comparison
+
+The [balanced Besu run](outputs/processed/besu_matched/matched-v6-balanced)
+compares Q-Currency with a classical issuer-signed reservation under the same
+four-validator QBFT configuration. Across 40 matched pairs per delay setting,
+Q-Currency's local acceptance preceded its own settlement receipt by a median
+of 0.824–0.854 s. Both paths provided acceptance before settlement and had
+comparable median final settlement times in these settings. See the
+[method and reproduction steps](besu/matched/README.md).
 
 ## Run the independent API-to-contract flow
 

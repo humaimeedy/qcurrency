@@ -1,6 +1,6 @@
 # Paper-to-code traceability
 
-| V5 claim or artifact | Reproducible source |
+| Manuscript claim or artifact | Reproducible source |
 |---|---|
 | BB84 and Breidbart circuit calibration | `src/qcurrency_experiments/aer_calibration.py`; `outputs/raw/aer_calibration.json` |
 | Honest, random, and Breidbart presentations; immutable Stage-I transcript; blind one-time Stage-II route; preparation/routing/evidence domain separation | `src/qcurrency_experiments/qt1.py`; `tests/test_qt1.py` |
@@ -22,6 +22,7 @@
 | Gas counts | `hardhat/scripts/benchmark.ts`; `outputs/processed/hardhat_benchmark.json` |
 | Connected five-recipient FastAPI-to-Hardhat run and four competing-label rejections | `hardhat/scripts/e2e-api.ts`; `outputs/processed/e2e_api_hardhat.json` |
 | Four- and seven-validator Besu QBFT latency, throughput, and quorum-loss/recovery evaluation | `besu/run-experiments.ps1`; `besu/docker-compose.yml`; `hardhat/scripts/besu-benchmark.ts`; `hardhat/scripts/besu-throughput.ts`; `hardhat/scripts/besu-fault.ts`; `src/qcurrency_experiments/besu_evidence.py`; `outputs/processed/besu_experiment_manifest.json` |
+| Recipient-local acceptance before settlement, with comparable median final settlement in the matched Besu test | `hardhat/matched/matched-assurance.ts`; `hardhat/matched/issuer-authorization.ts`; `hardhat/matched/contracts/ClassicalReservation.sol`; `besu/matched/verify-results.ps1`; `outputs/processed/besu_matched/matched-v6-balanced/` |
 | Live two-stage localhost interface with deferred recipient selection and Hardhat settlement | `dashboard/app/page.tsx`; `dashboard/app/api/settlement/route.ts` |
 | Protocol, performance, multi-recipient security, and scaling figures | `src/qcurrency_experiments/plots.py`; `outputs/figures` |
 | IBM rehearsal and completed hardware spot-check | `src/qcurrency_experiments/ibm_rehearsal.py`; `src/qcurrency_experiments/ibm_hardware.py`; `outputs/processed/ibm_hardware.json` |

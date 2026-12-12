@@ -1,0 +1,364 @@
+{
+  "completedAt": "2026-12-12T10:02:05.951Z",
+  "client": "besu/v26.7.1/linux-x86_64/openjdk-java-25",
+  "validatorCount": 4,
+  "network": {
+    "besuImage": "hyperledger/besu:26.7.1",
+    "chainId": 4355592,
+    "validatorCount": 4,
+    "blockPeriodSeconds": 1,
+    "requestTimeoutSeconds": 2,
+    "rpcUrl": "http://127.0.0.1:18545",
+    "accountMnemonic": "standard Hardhat development mnemonic",
+    "accountAddresses": [
+      {
+        "index": 0,
+        "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      },
+      {
+        "index": 1,
+        "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+      },
+      {
+        "index": 2,
+        "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      {
+        "index": 3,
+        "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+      },
+      {
+        "index": 4,
+        "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+      },
+      {
+        "index": 5,
+        "address": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+      },
+      {
+        "index": 6,
+        "address": "0x976EA74026E726554dB657fA54763abd0C3a0aa9"
+      },
+      {
+        "index": 7,
+        "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955"
+      },
+      {
+        "index": 8,
+        "address": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f"
+      },
+      {
+        "index": 9,
+        "address": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720"
+      },
+      {
+        "index": 10,
+        "address": "0xBcd4042DE499D14e55001CcbB24a551F3b954096"
+      },
+      {
+        "index": 11,
+        "address": "0x71bE63f3384f5fb98995898A86B02Fb2426c5788"
+      },
+      {
+        "index": 12,
+        "address": "0xFABB0ac9d68B0B445fB7357272Ff202C5651694a"
+      },
+      {
+        "index": 13,
+        "address": "0x1CBd3b2770909D4e10f157cABC84C7264073C9Ec"
+      },
+      {
+        "index": 14,
+        "address": "0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097"
+      },
+      {
+        "index": 15,
+        "address": "0xcd3B766CCDd6AE721141F452C550Ca635964ce71"
+      }
+    ],
+    "validatorAddresses": [
+      "0x3ed0ad5302586ed8084b2db17942fa8d91294fce",
+      "0x7de8bcf0cddd741f71fb9541d0ec573bcd32f5fe",
+      "0xcf10437823a29fe05e16338584b4803df7320283",
+      "0xfecb171ac99a824d06fb9111859c6b8681b37c56"
+    ]
+  },
+  "testbed": {
+    "os": "win32",
+    "release": "10.0.26300",
+    "model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "logicalProcessors": 12,
+    "node": "v24.17.0"
+  },
+  "seed": 4355592,
+  "J": 5,
+  "M": 3,
+  "N": 2048,
+  "rtts": [
+    0,
+    50
+  ],
+  "reps": 40,
+  "warmups": 4,
+  "claimValue": "100000",
+  "confirmationPollMs": 80,
+  "qcurrencyContract": "0x2dd78fd9b8f40659af32ef98555b8b31bc97a351",
+  "classicalContract": "0x56fc17a65ccfec6b7ad0ade9bd9416cb365b9be8",
+  "reserve": {
+    "qcurrency": true,
+    "classical": true,
+    "noPendingReservations": true
+  },
+  "verificationChecks": {
+    "classicalAlternateChoiceRejected": true,
+    "classicalRepeatRedemptionRejected": true,
+    "quantumAlternateChoiceRejected": true,
+    "qcurrencyRepeatRedemptionRejected": true,
+    "recipientBalancesMatchReceipts": true
+  },
+  "routeBoundary": {
+    "qcurrencyCoordinationRequestFields": [
+      "token_id",
+      "routing_vector"
+    ],
+    "classicalCoordinationRequestFields": [
+      "id",
+      "holder",
+      "label"
+    ]
+  },
+  "groups": [
+    {
+      "rttMs": 0,
+      "pairs": 40,
+      "quantumFirst": 20,
+      "qcurrency": {
+        "coordinationMs": {
+          "n": 40,
+          "median": 12.104449999998906,
+          "p95": 20.871735000000626
+        },
+        "recipientVerificationMs": {
+          "n": 40,
+          "median": 12.843849999997474,
+          "p95": 24.11183999999339
+        },
+        "decisionEvidenceMs": {
+          "n": 40,
+          "median": 42.423149999995076,
+          "p95": 62.61263999999865
+        },
+        "ledgerReadMs": {
+          "n": 40,
+          "median": 77.93600000000151,
+          "p95": 142.2836249999811
+        },
+        "certificateMs": {
+          "n": 40,
+          "median": 125.13194999999541,
+          "p95": 200.3661000000011
+        },
+        "certificateToReceiptMs": {
+          "n": 40,
+          "median": 854.0173000000032,
+          "p95": 1152.2172700000044
+        },
+        "totalMs": {
+          "n": 40,
+          "median": 982.4279500000011,
+          "p95": 1285.9266499999937
+        },
+        "reservationGas": {
+          "n": 40,
+          "median": 512466,
+          "p95": 512466
+        },
+        "activationGas": {
+          "n": 40,
+          "median": 41212,
+          "p95": 41212
+        },
+        "redemptionGas": {
+          "n": 40,
+          "median": 105977,
+          "p95": 105989
+        }
+      },
+      "classical": {
+        "coordinationMs": {
+          "n": 40,
+          "median": 20.529050000004645,
+          "p95": 29.780954999994716
+        },
+        "recipientVerificationMs": {
+          "n": 40,
+          "median": 16.79479999999603,
+          "p95": 25.872544999999807
+        },
+        "decisionEvidenceMs": {
+          "n": 40,
+          "median": 37.48609999999462,
+          "p95": 52.72909499998858
+        },
+        "ledgerReadMs": {
+          "n": 40,
+          "median": 75.26940000000468,
+          "p95": 165.4079399999875
+        },
+        "certificateMs": {
+          "n": 40,
+          "median": 116.98929999999746,
+          "p95": 212.0487749999978
+        },
+        "certificateToReceiptMs": {
+          "n": 40,
+          "median": 878.1063500000018,
+          "p95": 1098.9424300000085
+        },
+        "totalMs": {
+          "n": 40,
+          "median": 1015.1326500000032,
+          "p95": 1202.1179500000158
+        },
+        "reservationGas": {
+          "n": 40,
+          "median": 272336,
+          "p95": 272336
+        },
+        "activationGas": {
+          "n": 40,
+          "median": 0,
+          "p95": 0
+        },
+        "redemptionGas": {
+          "n": 40,
+          "median": 66074,
+          "p95": 66086
+        }
+      },
+      "pairedCertificateDifference": {
+        "medianMs": 4.5662499999889405,
+        "bootstrap95Ms": [
+          -8.451800000009825,
+          20.249349999990955
+        ]
+      }
+    },
+    {
+      "rttMs": 50,
+      "pairs": 40,
+      "quantumFirst": 20,
+      "qcurrency": {
+        "coordinationMs": {
+          "n": 40,
+          "median": 81.65570000000298,
+          "p95": 102.61094499999017
+        },
+        "recipientVerificationMs": {
+          "n": 40,
+          "median": 23.361399999997957,
+          "p95": 27.909714999982313
+        },
+        "decisionEvidenceMs": {
+          "n": 40,
+          "median": 117.68714999999065,
+          "p95": 140.46885499999843
+        },
+        "ledgerReadMs": {
+          "n": 40,
+          "median": 82.77330000000075,
+          "p95": 159.423914999991
+        },
+        "certificateMs": {
+          "n": 40,
+          "median": 205.9597000000067,
+          "p95": 287.8973749999953
+        },
+        "certificateToReceiptMs": {
+          "n": 40,
+          "median": 823.6217499999984,
+          "p95": 1327.706454999995
+        },
+        "totalMs": {
+          "n": 40,
+          "median": 1047.7892500000016,
+          "p95": 1563.4997849999938
+        },
+        "reservationGas": {
+          "n": 40,
+          "median": 512466,
+          "p95": 546666
+        },
+        "activationGas": {
+          "n": 40,
+          "median": 41212,
+          "p95": 41212
+        },
+        "redemptionGas": {
+          "n": 40,
+          "median": 105977,
+          "p95": 105989
+        }
+      },
+      "classical": {
+        "coordinationMs": {
+          "n": 40,
+          "median": 87.1506500000105,
+          "p95": 103.03996500001665
+        },
+        "recipientVerificationMs": {
+          "n": 40,
+          "median": 17.935450000004494,
+          "p95": 53.28784999999767
+        },
+        "decisionEvidenceMs": {
+          "n": 40,
+          "median": 105.42605000000913,
+          "p95": 135.18703999999997
+        },
+        "ledgerReadMs": {
+          "n": 40,
+          "median": 80.01514999999927,
+          "p95": 183.4115100000082
+        },
+        "certificateMs": {
+          "n": 40,
+          "median": 193.12229999998817,
+          "p95": 324.3717199999933
+        },
+        "certificateToReceiptMs": {
+          "n": 40,
+          "median": 806.0045000000027,
+          "p95": 996.9022100000133
+        },
+        "totalMs": {
+          "n": 40,
+          "median": 1005.0031999999919,
+          "p95": 1216.2590200000025
+        },
+        "reservationGas": {
+          "n": 40,
+          "median": 272336,
+          "p95": 289436
+        },
+        "activationGas": {
+          "n": 40,
+          "median": 0,
+          "p95": 0
+        },
+        "redemptionGas": {
+          "n": 40,
+          "median": 66074,
+          "p95": 66086
+        }
+      },
+      "pairedCertificateDifference": {
+        "medianMs": 5.387150000009569,
+        "bootstrap95Ms": [
+          -4.467949999998382,
+          24.662649999998393
+        ]
+      }
+    }
+  ]
+}

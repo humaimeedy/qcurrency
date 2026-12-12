@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import matchedBesu from "../../outputs/processed/besu_matched/matched-v6-balanced/summary.json";
+
+const seconds = (ms: number) => (ms / 1000).toFixed(3);
 
 type ApiStatus = "checking" | "online" | "offline";
 
@@ -1360,13 +1363,13 @@ export default function Home() {
           </article>
           <article>
             <span>Local verification</span>
-            <strong>0.221 ms</strong>
+            <strong>0.894 ms</strong>
             <p>Median direct J = 2 decision at N = 2,048</p>
           </article>
           <article>
             <span>API verification</span>
-            <strong>4.105 ms</strong>
-            <p>Median local endpoint latency, 500 calls</p>
+            <strong>11.079 ms</strong>
+            <p>Median local endpoint latency after routing, 500 calls</p>
           </article>
           <article>
             <span>IBM hardware</span>
@@ -1400,8 +1403,8 @@ export default function Home() {
               alt="System performance plots showing verification throughput and local versus online latency"
             />
             <figcaption>
-              Direct verification throughput, controlled network-delay
-              comparison, and contract gas counts.
+              Direct verification throughput and API latency under controlled
+              network delay.
             </figcaption>
           </figure>
           <figure>
@@ -1425,13 +1428,51 @@ export default function Home() {
             </div>
             <img
               src="/multi_recipient_scaling.png"
-              alt="Prepared state count, transcript storage, and timing across recipient counts and per-block state counts"
+              alt="Prepared state counts and preparation and verification timings across recipient policies at 2,048 states per block"
             />
             <figcaption>
-              Prepared states, transcript bytes, preparation time, and local
-              verification time for the composed protocol.
+              Prepared states, preparation time, and local verification time
+              at 2,048 states per block.
             </figcaption>
           </figure>
+        </div>
+
+        <div className="evidence-table-wrap">
+          <table aria-describedby="besu-evidence-note">
+            <caption>Matched Besu comparison (archived)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Added round trip (ms)</th>
+                <th scope="col">Q-Currency acceptance (ms)</th>
+                <th scope="col">Classical acceptance (ms)</th>
+                <th scope="col">Q-Currency final settlement (s)</th>
+                <th scope="col">Classical final settlement (s)</th>
+                <th scope="col">Q-Currency acceptance to receipt (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matchedBesu.groups.map(({ rttMs, qcurrency, classical }) => (
+                <tr key={rttMs}>
+                  <td>{rttMs}</td>
+                  <td>{qcurrency.certificateMs.median.toFixed(1)}</td>
+                  <td>{classical.certificateMs.median.toFixed(1)}</td>
+                  <td>{seconds(qcurrency.totalMs.median)}</td>
+                  <td>{seconds(classical.totalMs.median)}</td>
+                  <td>{seconds(qcurrency.certificateToReceiptMs.median)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="evidence-table-note" id="besu-evidence-note">
+            Medians from {matchedBesu.reps} matched pairs per setting on a local{" "}
+            {matchedBesu.validatorCount}-validator QBFT network. Both paths
+            start timing after advance preparation, at presentation. Acceptance
+            is recipient signing; final settlement is the observed redemption
+            receipt. Q-Currency provided operational assurance before settlement,
+            with comparable median final settlement times in the two measured
+            settings. The issuer-signed comparison also provided an early
+            acceptance statement.
+          </p>
         </div>
 
         <div className="evidence-table-wrap">
@@ -1469,7 +1510,7 @@ export default function Home() {
                   and {verifiedRun.minimumBlockCheckCount.toLocaleString()} checked
                   against {verifiedRun.minimumCheckCount}
                 </td>
-                <td>Live through this dashboard</td>
+                <td>Saved run; repeatable through this dashboard</td>
               </tr>
               <tr>
                 <td>Settlement</td>
@@ -1479,7 +1520,7 @@ export default function Home() {
                   gas in the saved five-recipient end-to-end run; all{" "}
                   {verifiedRun.rejectedAlternativeCount} alternative labels rejected
                 </td>
-                <td>Live local Hardhat chain</td>
+                <td>Saved local Hardhat run</td>
               </tr>
               <tr>
                 <td>Quantum hardware</td>
@@ -1513,18 +1554,17 @@ export default function Home() {
           <span className="boundary-number">02</span>
           <h3>Reproducible saved evidence</h3>
           <p>
-            Parameter sweeps, performance distributions, contract gas,
-            security tests, and the limited IBM primitive run are loaded from
-            generated repository artifacts.
+            Parameter sweeps, performance distributions, contract tests, the
+            matched Besu comparison, and the limited IBM primitive run are
+            backed by saved experiment artifacts.
           </p>
         </div>
         <div>
           <span className="boundary-number pending">03</span>
           <h3>Still future evidence</h3>
           <p>
-            Physical network deployment, separated-recipient operation,
-            Besu deployment, production scale, and a complete hardware S-token
-            remain future evidence.
+            Multi-site deployment, physically separate recipients, production
+            scale, and a complete hardware S-token remain future evidence.
           </p>
         </div>
       </section>

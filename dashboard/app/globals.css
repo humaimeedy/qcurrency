@@ -1281,6 +1281,13 @@ main {
   overflow-x: auto;
 }
 
+.evidence-table-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

@@ -177,3 +177,28 @@ measurements and Breidbart distributions. The saved completed job ran on
 in 4,096 shots (99.609%), and the two Breidbart circuits produced 1,724 expected
 outcomes in 2,048 shots (84.180%). Saved job metrics report four QPU charge
 seconds. This primitive check is separate from the local multi-recipient grid.
+
+## E13: matched operational assurance and settlement on Besu
+
+Q-Currency and a classical issuer-signed reservation use the same local
+four-validator QBFT network, pre-funded 100,000-unit claims, and five eligible
+recipients. Both select the same recipient within each pair after preparation
+and sign recipient acceptance before submitting one redemption. The test uses
+40 measured pairs and four warmup pairs at each of two added coordination
+round trips (0 and 50 ms), with balanced execution order. Timing starts at
+presentation; final settlement is observed at receipt. Both paths read the
+committed claim and block time before signing. Q-Currency routes a masked
+vector to the QPS; the classical path discloses the selected label to its
+issuer service.
+
+| Added round trip | Q-Currency acceptance | Classical acceptance | Q-Currency final settlement | Classical final settlement | Q-Currency acceptance to receipt |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 ms | 125.1 ms | 117.0 ms | 0.982 s | 1.015 s | 0.854 s |
+| 50 ms | 206.0 ms | 193.1 ms | 1.048 s | 1.005 s | 0.824 s |
+
+All entries are medians; the last column is computed from the per-trial
+intervals, not by subtracting the medians. The lead is relative to Q-Currency's
+own receipt, not the classical certificate. Both paths preserved reserves
+and enforced single redemption. See the [runner](besu/matched/README.md) and
+[archived rows and summary](outputs/processed/besu_matched/matched-v6-balanced)
+for conditions, p95s, and recorded checks.

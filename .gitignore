@@ -19,7 +19,9 @@ hardhat/artifacts/
 hardhat/cache/
 hardhat/types/
 hardhat/typechain-types/
+hardhat/matched/artifacts/
 besu/runtime/
+besu/matched/runtime/
 
 # Local deployment, runtime, and temporary files
 dashboard/.openai/
@@ -48,3 +50,5 @@ Thumbs.db
 QCurrency_Supplementary_S1.zip
 QCurrency_Supplementary_S1_SHA256.txt
 outputs/archive/
+outputs/processed/besu_matched/*
+!outputs/processed/besu_matched/matched-v6-balanced/

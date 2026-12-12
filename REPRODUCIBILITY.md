@@ -55,7 +55,7 @@ pnpm benchmark
 Set-Location ..
 ```
 
-The 36 Python and 17 Solidity tests cover immutable multi-block preparation,
+The 38 Python and 17 Solidity tests cover immutable multi-block preparation,
 blind one-byte routing, deferred choice, QPS-interface privacy, transcript and
 recipient-label tampering, ordered token-specific eligibility, per-block
 thresholds, certificate timing, replay resistance, future-effective revocation,
@@ -213,6 +213,12 @@ the topology, repetition, reserve, fault, recovery, and hash checks pass. These
 local multi-process measurements support controlled comparison of QBFT behavior;
 physical multi-host and
 wide-area performance remain separate deployment questions.
+
+The [matched comparison](besu/matched/README.md) is a separate four-validator
+experiment with a classical issuer-signed baseline. From the repository root,
+`./besu/matched/verify-results.ps1` checks its archived CSV and summary without
+restarting the network. This archive is separate from the topology matrix and
+its SHA-256 manifest.
 
 ## 7. Optional IBM hardware evidence
 
