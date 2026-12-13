@@ -50,6 +50,8 @@ the contract rejects every alternative label.
 | `REPRODUCIBILITY.md` | Clean-environment validation instructions |
 | `PAPER_CODE_TRACEABILITY.md` | Manuscript-claim-to-artifact mapping |
 | `DASHBOARD_USER_MANUAL.pdf` | Illustrated guide to the connected dashboard workflow |
+| [Supplementary Results (V7.1 PDF)](QCurrencyV7_1_Results_Supplement.pdf) | Figures S1–S5, Tables S1–S3, and detailed validation results |
+| [Supplementary Materials (V7.1 ZIP)](QCurrencyV7_1_Supplementary.zip) | Supplement source, Section VII evidence, and the archived matched Besu experiment |
 
 ## Scope
 
